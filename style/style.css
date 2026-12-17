@@ -1,9 +1,365 @@
-.wrapper {
-  margin-inline: auto;
-  max-width: 80rem;
-  padding-inline: 2.5rem;
+/* 글자 크기와 색상 */
+:root {
+  --body-size: 1rem;
+  --artist-size: 1.0625rem;
+  --heading-size: 1.375rem;
+  --paper: #fff6b0;
+  --ink: #231e18;
+  --accent: #f34312;
 }
 
-.flow > *:has(+ *) {
-  margin-block-start: 1rem;
+/* 기본 여백 제거 */
+body,
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Jost", sans-serif;
+  font-size: var(--body-size);
+  line-height: 1.25;
+  /* 최소 너비 */
+  min-width: 200px;
+}
+.wrapper {
+  /* 제목 크기 조정 */
+  --title-by-width: min(calc(18.43px + 6.286vw), calc(33.36px + 2.303vw));
+  /* 제목 높이 제한 */
+  --title-size: min(
+    clamp(31px, var(--title-by-width), 71px),
+    calc(7.9svh - 4.74px)
+  );
+  --title-gap: 18px;
+  margin-inline: auto;
+  max-width: 1440px;
+  /* 제목, 본문 */
+  display: grid;
+  grid-template-columns: var(--title-size) minmax(0, 1fr);
+  column-gap: var(--title-gap);
+  padding: 30px 5.07% 40px var(--title-gap);
+}
+/* 제목 위치 고정 */
+header {
+  position: sticky;
+  align-self: start;
+  top: 30px;
+  /* 제목 영역 높이 */
+  height: min(calc(100svh - 60px), calc(12.6 * var(--title-size)));
+}
+/* 제목 회전 */
+h1 {
+  position: absolute;
+  top: 0;
+  right: 100%;
+  transform-origin: top right;
+  white-space: nowrap;
+  transform: rotate(-90deg);
+  line-height: 1;
+  font-weight: 700;
+  font-size: var(--title-size);
+  /* 자간 조정 */
+  letter-spacing: max(
+    0.3115em,
+    calc(0.41667em - 4.417px),
+    calc(0.625em - 16.5px)
+  );
+}
+/* 모바일 배치 */
+.poster,
+.concerts-1-to-3,
+.concerts-4-to-5,
+footer {
+  display: grid;
+  gap: 34px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+figure {
+  align-self: center;
+  display: grid;
+  /* 그림 칸 너비 */
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  margin-bottom: 14px;
+}
+/* 그림 크기 */
+figure img {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  display: block;
+}
+/* 공연 구분선 */
+section {
+  border-top: 1.3px solid;
+  padding-top: 7px;
+  min-width: 0;
+  /* 줄바꿈 */
+  overflow-wrap: anywhere;
+}
+h2,
+h3 {
+  text-wrap: wrap;
+}
+/* 소제목 크기 */
+h2 {
+  font-size: var(--heading-size);
+  line-height: 1.23;
+}
+/* 연주 단체명 */
+h3 {
+  font-size: var(--artist-size);
+  font-weight: 600;
+  line-height: 1.235;
+  margin-top: 3px;
+}
+/* 날짜 굵기 */
+.concert h2 + p {
+  font-weight: 500;
+}
+/* 곡목 위 여백 */
+.works {
+  margin-top: 12px;
+}
+/* 마우스 커서 */
+section {
+  cursor: default;
+  transition: border-color 0.24s;
+}
+section h2 {
+  transition:
+    color 0.24s,
+    transform 0.24s;
+}
+/* 제목과 선 색상 변경 */
+section:hover,
+section:focus-visible {
+  border-color: var(--accent);
+}
+section:hover h2,
+section:focus-visible h2 {
+  color: #b82c08;
+}
+/* 키보드 선택 표시 */
+section:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+/* 모바일 가운데점 */
+@media (max-width: 639px) {
+  .concert span + span::before {
+    content: " · ";
+  }
+}
+
+/* 연주자와 곡목 줄바꿈 */
+@media (min-width: 640px) {
+  .concert span {
+    display: block;
+  }
+  h2 {
+    line-height: 26px;
+  }
+  .concert {
+    padding-top: 5px;
+  }
+  .works {
+    margin-top: 7px;
+  }
+}
+
+/* 호버 시 제목 이동 */
+@media (max-width: 1255px) {
+  section:hover h2,
+  section:focus-visible h2 {
+    transform: translateX(5px);
+  }
+}
+
+/* 태블릿 배치 */
+@media (min-width: 640px) and (max-width: 1255px) {
+  .wrapper {
+    padding: 30px 0 32px var(--title-gap);
+  }
+  .poster {
+    margin-right: 2.8646vw;
+    gap: 24px;
+  }
+  .concerts-1-to-3 {
+    /* 그림 너비 제한 */
+    grid-template-columns: minmax(0, 1fr) clamp(45%, calc(15vw + 262px), 57.55%);
+    grid-template-rows: auto auto auto;
+    gap: 24px 20px;
+  }
+  /* 그림 두 행 배치 */
+  figure {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: start;
+    margin: 0;
+  }
+  figure img {
+    width: min(100%, calc(59.24svh - 35.55px));
+  }
+  .concerts-4-to-5 {
+    gap: 24px;
+  }
+
+  /* 3~5회 두 단 배치 */
+  .concerts-1-to-3 section:last-child,
+  .concerts-4-to-5 .concert,
+  footer {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 41.83% 1fr;
+    gap: 26px;
+  }
+  /* 안내 간격 */
+  footer {
+    gap: 20px;
+  }
+  /* 곡목 첫 줄 정렬 */
+  .concerts-1-to-3 section:last-child .works,
+  .concerts-4-to-5 .works {
+    margin: 0;
+  }
+}
+
+/* 제목 크기 조정 */
+@media (min-width: 1070px) {
+  .wrapper {
+    --title-by-width: calc(20.4px + 3.514vw);
+  }
+}
+
+/* 데스크톱 배치 */
+@media (width > 1255px) {
+  html {
+    /* 스크롤바 공간 */
+    scrollbar-gutter: stable;
+  }
+  body {
+    min-height: 100svh;
+  }
+  .wrapper {
+    /* 그림 크기 조정 */
+    --image-width: min(570px, calc(59.24svh - 35.55px));
+    /* 제목 영역 너비 */
+    --title-space: calc(var(--title-size) + var(--title-gap));
+    /* 양쪽 본문 너비 */
+    --text-width: min(346px, calc((100% - var(--image-width)) / 2 - 12px));
+    width: 100%;
+    max-width: calc(
+      2 * (var(--title-space) + 346px + var(--title-gap) + 46px) + 570px
+    );
+    /* 좌우 여백 */
+    padding: 30px calc(var(--title-gap) + var(--title-space)) 30px var(--title-gap);
+    min-height: 1025px;
+  }
+  /* 본문 3단 배치 */
+  .poster {
+    margin: 0;
+    grid-template-rows: auto;
+    grid-template-columns: var(--text-width) minmax(0, 1fr) var(--text-width);
+    gap: 12px;
+  }
+  .concerts-1-to-3 {
+    grid-column: 1;
+  }
+  .concerts-4-to-5 {
+    grid-column: 3;
+  }
+  /* 그림 위치 고정 */
+  figure {
+    position: fixed;
+    left: 50%;
+    top: 30px;
+    /* 가운데 정렬 */
+    transform: translateX(-50%);
+    width: var(--image-width);
+    margin: 0;
+    pointer-events: none;
+  }
+
+  /* 공연 목록 세로 정렬 */
+  .concerts-1-to-3,
+  .concerts-4-to-5,
+  footer {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 20px;
+    line-height: 18px;
+  }
+  section {
+    padding-top: 5px;
+    border-top-width: 1.4px;
+  }
+
+  /* 공연별 최소 높이 */
+  .concerts-1-to-3 section:nth-of-type(1) {
+    min-height: 233px;
+  }
+  .concerts-1-to-3 section:nth-of-type(2) {
+    min-height: 395px;
+  }
+  .concerts-4-to-5 > section:first-child {
+    min-height: 307px;
+  }
+  .concerts-4-to-5 > section:nth-child(2) {
+    min-height: 269px;
+  }
+  footer .info:first-child {
+    min-height: 204px;
+  }
+  .info p {
+    margin-top: 3px;
+  }
+}
+
+/* 동작 줄이기 */
+@media (prefers-reduced-motion: reduce) {
+  section,
+  section h2 {
+    transition: none;
+  }
+  section:hover h2,
+  section:focus-visible h2 {
+    transform: none;
+  }
+}
+
+/* 제목 여백 조정 */
+@media (max-width: 300px) {
+  .wrapper {
+    --title-gap: clamp(8px, calc(10vw - 12px), 18px);
+  }
+  section {
+    hyphens: auto;
+  }
+}
+
+/* 내부 스크롤 */
+@media (max-width: 220px) {
+  .wrapper {
+    height: 100dvh;
+    overflow: auto;
+    grid-template-rows: max-content;
+  }
+  header {
+    /* 상단 여백 */
+    top: 0;
+  }
+}
+/* 제작 정보 */
+.info p.credits {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.25;
 }
